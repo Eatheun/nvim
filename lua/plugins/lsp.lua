@@ -104,7 +104,7 @@ return {
         },
 
         rust_analyzer = {
-          filetypes = { "rs" },
+          filetypes = { "rust" },
         },
 
         tailwindcss = {
