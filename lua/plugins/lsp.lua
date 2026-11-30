@@ -2,7 +2,9 @@ return {
   {
     "mason-org/mason.nvim",
     lazy = false,
-    opts = {},
+    -- Under Termux, append Mason's bin dir so the Termux packages in $PREFIX/bin
+    -- win over glibc builds Mason may have installed before.
+    opts = vim.env.TERMUX_VERSION and { PATH = "append" } or {},
   },
 
   -- LSP
@@ -143,8 +145,19 @@ return {
         vim.lsp.config(server_name, cfg)
       end
 
+      -- Under Termux, Mason has no usable build of these servers (its builds
+      -- are glibc-only, or have no arm64 build at all), so Mason skips them and
+      -- vim.lsp.enable below starts the Termux packages found on PATH instead.
+      local mason_list = server_list
+      if vim.env.TERMUX_VERSION then
+        local from_termux = { "lua_ls", "rust_analyzer", "texlab", "clangd", "marksman", "ruff" }
+        mason_list = vim.tbl_filter(function(name)
+          return not vim.tbl_contains(from_termux, name)
+        end, server_list)
+      end
+
       require("mason-lspconfig").setup({
-        ensure_installed = server_list,
+        ensure_installed = mason_list,
         -- automatic_enable would auto-attach ANY mason-installed server
         -- matching the filetype, not just the ones in server_list above --
         -- caused a stale leftover pylsp install to silently race ruff for

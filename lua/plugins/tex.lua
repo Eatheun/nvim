@@ -9,6 +9,12 @@ return {
   init = function()
     -- must stay in `init`: lazy.nvim runs it during startup, so the variable
     -- is set before VimTeX itself loads
-    vim.g.vimtex_view_method = "zathura"
+    if vim.env.TERMUX_VERSION then
+      -- no zathura under Termux: hand the PDF to an Android viewer instead
+      vim.g.vimtex_view_method = "general"
+      vim.g.vimtex_view_general_viewer = "termux-open"
+    else
+      vim.g.vimtex_view_method = "zathura"
+    end
   end,
 }
