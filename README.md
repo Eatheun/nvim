@@ -59,6 +59,22 @@ Failure signatures, since these are easy to misdiagnose:
 Check the terminal end first — `kitty +kitten icat some.png` inside tmux. If that
 fails, the problem is not in this config.
 
+### Termux
+
+When `$TERMUX_VERSION` is set (Termux on Android), the config changes four things:
+
+- Mason does not install `lua_ls`, `rust_analyzer`, `texlab`, `clangd`, `marksman`
+  or `ruff`, because its builds of them are glibc-only or have no arm64 build. The
+  enabled ones come from Termux packages on `PATH` instead:
+  `pkg install lua-language-server rust-analyzer marksman ruff`
+- `snacks.image` is off, and with it Mermaid rendering: the Termux terminal has no
+  Kitty graphics protocol.
+- VimTeX opens PDFs with `termux-open` instead of zathura.
+- Each instance listens on `$PREFIX/tmp/nvim-sockets/nvim-<pid>.sock`, because
+  `/tmp` is not writable on Android. The `nvim` wrapper function from `~/.bashrc`
+  is not needed there; its `/tmp` path makes `--listen` fail, so Neovim would not
+  start.
+
 ### Outside this repo
 
 These are needed for the above but live outside version control, so a fresh
