@@ -2,7 +2,9 @@ return {
   {
     "mason-org/mason.nvim",
     lazy = false,
-    opts = {},
+    -- Under Termux, append Mason's bin dir so the Termux packages in $PREFIX/bin
+    -- win over glibc builds Mason may have installed before.
+    opts = vim.env.TERMUX_VERSION and { PATH = "append" } or {},
   },
 
   -- LSP

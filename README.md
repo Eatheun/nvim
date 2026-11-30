@@ -66,7 +66,8 @@ When `$TERMUX_VERSION` is set (Termux on Android), the config changes four thing
 - Mason does not install `lua_ls`, `rust_analyzer`, `texlab`, `clangd`, `marksman`
   or `ruff`, because its builds of them are glibc-only or have no arm64 build. The
   enabled ones come from Termux packages on `PATH` instead:
-  `pkg install lua-language-server rust-analyzer marksman ruff`
+  `pkg install lua-language-server rust-analyzer marksman ruff`. Mason appends
+  its bin directory to `PATH`, so these win over any earlier Mason installs.
 - `snacks.image` is off, and with it Mermaid rendering: the Termux terminal has no
   Kitty graphics protocol.
 - VimTeX opens PDFs with `termux-open` instead of zathura.
